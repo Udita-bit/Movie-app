@@ -1,0 +1,27 @@
+ import "../css/MovieCard.css"
+ function MovieCard({movie}){
+    function onFavClick(){
+        alert("clicked")
+    }
+    return(
+    <div className="movie-card">
+        <div className="movie-poster">
+            <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title}/>
+            <div className="movie-overlay">
+                <button className="favourite-btn" onClick={onFavClick}>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=favorite" />
+                <span className="material-symbols-outlined">favorite</span>
+                </button>
+            </div>
+        </div>
+        <div className="movie-info">
+            <h3>{movie.title}</h3>
+            <p>{movie.release_date?.split("-")[0]}</p>
+        </div>
+    </div>
+    )
+
+ }
+ export default MovieCard
+
+ 
